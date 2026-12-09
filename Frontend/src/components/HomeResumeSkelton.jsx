@@ -17,17 +17,17 @@ const SkeletonLine = ({ width = "full", className = "" }) => {
 };
 
 const SkeletonSection = ({ title, children }) => (
-  <section className="mt-5">
+  <section className="mt-3">
     <h3 className="mb-2 border-b border-[#E3E3DF] pb-1 text-[7px] font-bold uppercase tracking-[0.14em] text-[#444]">
       {title}
     </h3>
 
-    <div className="space-y-1.5">{children}</div>
+    <div className="space-y-1">{children}</div>
   </section>
 );
 
 const SkeletonItem = ({ lines = 2 }) => (
-  <div className="space-y-1.5">
+  <div className="space-y-1">
     <SkeletonLine width="medium" className="h-[6px]" />
 
     {Array.from({ length: lines }).map((_, index) => (
@@ -38,7 +38,8 @@ const SkeletonItem = ({ lines = 2 }) => (
 
 export default function HomeResumeSkeleton() {
   return (
-    <div className="min-h-[520px] bg-white px-7 py-6 text-[#222]">
+    <div className="h-[420px] overflow-hidden bg-white px-5 py-2 text-[#222] sm:h-[460px] sm:px-7 md:h-[520px] md:py-3">
+      <div className="origin-top scale-y-[0.62] sm:scale-y-[0.7] md:scale-y-[0.78]">
       {/* =========================================
           HEADER
       ========================================= */}
@@ -77,7 +78,7 @@ export default function HomeResumeSkeleton() {
       ========================================= */}
 
       <SkeletonSection title="Experience">
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div>
             <div className="mb-1 flex items-center justify-between gap-4">
               <SkeletonLine width="medium" className="h-[6px]" />
@@ -108,7 +109,7 @@ export default function HomeResumeSkeleton() {
       ========================================= */}
 
       <SkeletonSection title="Projects">
-        <div className="space-y-4">
+        <div className="space-y-3">
           <SkeletonItem lines={3} />
           <SkeletonItem lines={2} />
         </div>
@@ -119,7 +120,7 @@ export default function HomeResumeSkeleton() {
       ========================================= */}
 
       <SkeletonSection title="Education">
-        <div className="space-y-3.5">
+        <div className="space-y-2.5">
           <div>
             <div className="flex items-center justify-between gap-4">
               <SkeletonLine width="medium" className="h-[6px]" />
@@ -173,7 +174,7 @@ export default function HomeResumeSkeleton() {
       ========================================= */}
 
       <SkeletonSection title="Certifications">
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <div>
             <SkeletonLine width="medium" className="h-[6px]" />
             <SkeletonLine width="short" className="mt-1.5" />
@@ -195,6 +196,7 @@ export default function HomeResumeSkeleton() {
         <SkeletonLine width="medium" />
         <SkeletonLine width="short" />
       </SkeletonSection>
+      </div>
     </div>
   );
 }

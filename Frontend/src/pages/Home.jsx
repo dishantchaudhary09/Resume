@@ -32,8 +32,8 @@ function Home() {
             HERO
         ===================================================== */}
 
-        <section className="flex min-h-[calc(100svh-64px)] items-center overflow-hidden bg-[#111111] px-6 py-10 text-[#FAF9F4] md:px-8 md:py-12 lg:py-14">
-          <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <section className="flex min-h-[calc(100svh-64px)] items-center overflow-hidden bg-[#111111] px-5 py-8 text-[#FAF9F4] sm:px-6 sm:py-10 md:px-8 md:py-12 lg:py-14">
+          <div className="mx-auto grid w-full max-w-7xl items-center gap-8 md:gap-10 lg:grid-cols-2 lg:gap-14">
             {/* =================================================
                 HERO CONTENT
             ================================================= */}
@@ -43,19 +43,19 @@ function Home() {
                 Resume builder / 01
               </p>
 
-              <h1 className="mt-5 max-w-3xl text-5xl font-medium leading-[1.02] tracking-[-0.04em] md:text-6xl lg:text-7xl">
+              <h1 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.04em] sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl">
                 Build a resume
-                <br />
+                <br className="hidden sm:block" />
                 worth remembering.
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-7 text-[#E7E7E7]/75 md:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-7 text-[#E7E7E7]/75 sm:mt-6 md:text-lg">
                 Create a polished, professional resume with carefully designed
                 templates, simple editing tools, and instant PDF export.
               </p>
 
               {/* CTA */}
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
                 <Link
                   to="/builder"
                   className="inline-flex items-center justify-center rounded-[15px] border border-[#FAF9F4] bg-[#FAF9F4] px-5 py-3 text-sm font-medium text-[#111111] transition duration-300 hover:-translate-y-1"
