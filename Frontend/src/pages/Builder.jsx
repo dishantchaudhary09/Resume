@@ -159,7 +159,7 @@ function SectionWrapper({ title, children }) {
 
   return (
     <div
-      className={`rounded-[15px] border p-5 sm:p-6 ${
+      className={`rounded-[15px] border p-4 sm:p-6 ${
         isDark ? "border-[#30343A] bg-[#111111]" : "border-[#E7E7E7] bg-white"
       }`}
     >
@@ -263,6 +263,11 @@ function Builder() {
       label: "Social Links",
     },
   ];
+
+  const activeSectionIndex = Math.max(
+    0,
+    sections.findIndex((section) => section.id === activeSection),
+  );
 
   /* =======================================================
      TEMPLATE HANDLER
@@ -1265,7 +1270,7 @@ function Builder() {
             : "border-[#E7E7E7] bg-[#FAF9F4]"
         }`}
       >
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-3 lg:px-8">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-3 py-3 sm:gap-4 sm:px-5 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
               to="/dashboard"
@@ -1280,7 +1285,7 @@ function Builder() {
               <p className="text-sm font-medium">Resume Builder</p>
 
               <p
-                className={`font-mono text-[9px] uppercase tracking-[0.12em] ${
+                className={`hidden font-mono text-[9px] uppercase tracking-[0.12em] sm:block ${
                   isDark ? "text-[#777]" : "text-[#6B7280]"
                 }`}
               >
@@ -1289,7 +1294,7 @@ function Builder() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 lg:flex">
             {message && (
               <span
                 className={`hidden items-center gap-1 text-xs sm:flex ${
@@ -1338,8 +1343,8 @@ function Builder() {
           MAIN BUILDER
       ===================================================== */}
 
-      <div className="mx-auto max-w-[1600px] px-5 py-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)_560px]">
+      <div className="mx-auto max-w-[1600px] px-3 py-4 pb-28 sm:px-5 sm:py-6 sm:pb-28 lg:px-8 lg:pb-6">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-[230px_minmax(0,1fr)_560px]">
           {/* =================================================
               LEFT SIDEBAR
           ================================================= */}
@@ -1407,34 +1412,114 @@ function Builder() {
           ================================================= */}
 
           <section>
-            <div className="mb-5 lg:hidden">
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {sections.map((section) => (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() => setActiveSection(section.id)}
-                    className={`rounded-[11px] border px-3 py-2.5 text-xs ${
-                      activeSection === section.id
-                        ? isDark
-                          ? "border-[#FAF9F4] bg-[#FAF9F4] text-[#111111]"
-                          : "border-[#111111] bg-[#111111] text-[#FAF9F4]"
-                        : isDark
-                          ? "border-[#30343A]"
-                          : "border-[#E0E0E0]"
+            <div className="mb-4 space-y-3 lg:hidden">
+              <div
+                className={`rounded-[15px] border p-4 ${
+                  isDark
+                    ? "border-[#30343A] bg-[#111111]"
+                    : "border-[#E7E7E7] bg-white"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium">Build your resume</p>
+                  <p
+                    className={`font-mono text-[10px] uppercase tracking-wider ${
+                      isDark ? "text-[#A7A7A7]" : "text-[#6B7280]"
                     }`}
                   >
-                    {section.label}
-                  </button>
-                ))}
+                    Step {activeSectionIndex + 1} of {sections.length}
+                  </p>
+                </div>
+
+                <div
+                  className={`mt-3 h-1.5 overflow-hidden rounded-full ${
+                    isDark ? "bg-[#30343A]" : "bg-[#E7E7E7]"
+                  }`}
+                  role="progressbar"
+                  aria-label="Current section progress"
+                  aria-valuemin={1}
+                  aria-valuemax={sections.length}
+                  aria-valuenow={activeSectionIndex + 1}
+                >
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      isDark ? "bg-[#FAF9F4]" : "bg-[#111111]"
+                    }`}
+                    style={{
+                      width: `${((activeSectionIndex + 1) / sections.length) * 100}%`,
+                    }}
+                  />
+                </div>
+
+                <label
+                  htmlFor="builder-section"
+                  className={`mb-2 mt-4 block text-xs font-medium ${
+                    isDark ? "text-[#D7D7D7]" : "text-[#4B5563]"
+                  }`}
+                >
+                  Resume section
+                </label>
+                <select
+                  id="builder-section"
+                  value={activeSection}
+                  onChange={(event) => setActiveSection(event.target.value)}
+                  className={`w-full rounded-[12px] border px-3.5 py-3 text-sm outline-none ${
+                    isDark
+                      ? "border-[#30343A] bg-[#191C21] text-[#FAF9F4]"
+                      : "border-[#E0E0E0] bg-white text-[#111111]"
+                  }`}
+                >
+                  {sections.map((section) => (
+                    <option key={section.id} value={section.id}>
+                      {section.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <TemplateButton id="modern" name="Modern" />
-                <TemplateButton id="classic" name="Classic" />
-                <TemplateButton id="minimal" name="Minimal" />
-                <TemplateButton id="creative" name="Creative" />
-              </div>
+              <details
+                className={`rounded-[15px] border px-4 py-3 ${
+                  isDark
+                    ? "border-[#30343A] bg-[#111111]"
+                    : "border-[#E7E7E7] bg-white"
+                }`}
+              >
+                <summary className="cursor-pointer text-sm font-medium">
+                  Template:{" "}
+                  {selectedTemplate.charAt(0).toUpperCase() +
+                    selectedTemplate.slice(1)}
+                  <span
+                    className={`ml-2 text-xs font-normal ${
+                      isDark ? "text-[#A7A7A7]" : "text-[#6B7280]"
+                    }`}
+                  >
+                    Change
+                  </span>
+                </summary>
+                <label
+                  htmlFor="builder-template"
+                  className={`mb-2 mt-4 block text-xs font-medium ${
+                    isDark ? "text-[#D7D7D7]" : "text-[#4B5563]"
+                  }`}
+                >
+                  Choose a template
+                </label>
+                <select
+                  id="builder-template"
+                  value={selectedTemplate}
+                  onChange={(event) => handleTemplateChange(event.target.value)}
+                  className={`w-full rounded-[12px] border px-3.5 py-3 text-sm outline-none ${
+                    isDark
+                      ? "border-[#30343A] bg-[#191C21] text-[#FAF9F4]"
+                      : "border-[#E0E0E0] bg-white text-[#111111]"
+                  }`}
+                >
+                  <option value="modern">Modern</option>
+                  <option value="classic">Classic</option>
+                  <option value="minimal">Minimal</option>
+                  <option value="creative">Creative</option>
+                </select>
+              </details>
             </div>
 
             {renderActiveSection()}
@@ -1484,6 +1569,50 @@ function Builder() {
             </div>
           </aside>
         </div>
+      </div>
+
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden ${
+          isDark
+            ? "border-[#30343A] bg-[#111111]/95"
+            : "border-[#E7E7E7] bg-[#FAF9F4]/95"
+        }`}
+      >
+        {message && (
+          <p
+            className={`col-span-2 text-center text-xs ${
+              message.includes("success") ? "text-green-600" : "text-red-500"
+            }`}
+            role="status"
+          >
+            {message}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={() => setShowPreview(true)}
+          className={`flex items-center justify-center gap-2 rounded-[12px] border px-3 py-3 text-sm font-medium ${
+            isDark
+              ? "border-[#30343A] hover:bg-[#191C21]"
+              : "border-[#E0E0E0] hover:bg-[#E7E7E7]"
+          }`}
+        >
+          <Eye size={16} />
+          Preview
+        </button>
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className={`flex items-center justify-center gap-2 rounded-[12px] px-3 py-3 text-sm font-medium disabled:opacity-60 ${
+            isDark
+              ? "bg-[#FAF9F4] text-[#111111]"
+              : "bg-[#111111] text-[#FAF9F4]"
+          }`}
+        >
+          <Save size={16} />
+          {saving ? "Saving..." : "Save Resume"}
+        </button>
       </div>
 
       {/* =====================================================
